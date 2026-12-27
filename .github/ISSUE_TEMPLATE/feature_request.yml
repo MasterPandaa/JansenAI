@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose an Indonesian corpus expansion, NLP improvement, or CLI feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Opportunity
+      description: What limitation or user need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how it should work inside JansenAI.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Optional examples, sample Indonesian utterances, or references.

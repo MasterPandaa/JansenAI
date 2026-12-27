@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a crash, unexpected chatbot reply, or broken setup step
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: entrypoint
+    attributes:
+      label: Script / File
+      options:
+        - jansen2.py
+        - jansen.py
+        - Chatbot.ipynb
+        - Documentation / Assets
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `python jansen2.py`
+        2. Enter "..."
+        3. Observe error or output
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        OS: (e.g., Windows 11, Ubuntu 24.04)
+        Python: (e.g., 3.12)
+        NLTK / scikit-learn versions:
