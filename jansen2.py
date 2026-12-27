@@ -1,26 +1,38 @@
 # Bertemu dengan JANSEN: teman Anda
 
 # impor pustaka yang diperlukan
-import io
+from pathlib import Path
 import random
 import string # untuk memproses string python standar
 import warnings
-import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-import warnings
 warnings.filterwarnings('ignore')
 
 import nltk
 from nltk.stem import WordNetLemmatizer
-nltk.download('popular', quiet=True) # untuk mengunduh paket
 
-# hapus komentar berikut hanya pada penggunaan pertama
-#nltk.download('punkt') # hanya digunakan saat pertama kali
-#nltk.download('wordnet') # hanya digunakan saat pertama kali
+def _ensure_nltk_data():
+    resources = (
+        ("tokenizers/punkt", "punkt"),
+        ("tokenizers/punkt_tab", "punkt_tab"),
+        ("corpora/wordnet", "wordnet"),
+        ("corpora/omw-1.4", "omw-1.4"),
+    )
+    for resource_path, package in resources:
+        try:
+            nltk.data.find(resource_path)
+        except LookupError:
+            try:
+                nltk.data.find(f"{resource_path}.zip")
+            except LookupError:
+                nltk.download(package, quiet=True)
+
+_ensure_nltk_data()
 
 # Membaca korpus
-with open('chatbot.txt','r', encoding='utf8', errors ='ignore') as fin:
+CORPUS_PATH = Path(__file__).resolve().parent / 'chatbot.txt'
+with CORPUS_PATH.open('r', encoding='utf8', errors='ignore') as fin:
     raw = fin.read().lower()
 
 # Tokenisasi
@@ -230,75 +242,81 @@ def response(user_response):
             selesai = False
             while not selesai:
                 user_response = input(f"{user_name}: ").lower()
-                response, selesai = handle_tebak_tebakan_answer(user_response, jawaban)
-                print("JANSEN: " + response)
+                riddle_reply, selesai = handle_tebak_tebakan_answer(user_response, jawaban)
+                print("JANSEN: " + riddle_reply)
             user_response = input(f"{user_name}: Mau main lagi? (ya/tidak) ").lower()
             if user_response != 'ya':
                 break
         return ""
     sent_tokens.append(user_response)
-    TfidfVec = TfidfVectorizer(tokenizer=LemNormalize, stop_words=indonesian_stop_words)
-    tfidf = TfidfVec.fit_transform(sent_tokens)
-    vals = cosine_similarity(tfidf[-1], tfidf)
-    idx = vals.argsort()[0][-2]
-    flat = vals.flatten()
-    flat.sort()
-    req_tfidf = flat[-2]
-    if req_tfidf == 0:
-        jansen_response = jansen_response + "Maaf! Saya tidak mengerti yang anda katakan"
-        return jansen_response
-    else:
-        jansen_response = jansen_response + sent_tokens[idx]
-        return jansen_response.replace("Anda", user_name)
+    try:
+        TfidfVec = TfidfVectorizer(tokenizer=LemNormalize, stop_words=indonesian_stop_words)
+        tfidf = TfidfVec.fit_transform(sent_tokens)
+        vals = cosine_similarity(tfidf[-1], tfidf)
+        idx = vals.argsort()[0][-2]
+        flat = vals.flatten()
+        flat.sort()
+        req_tfidf = flat[-2]
+        if req_tfidf == 0:
+            jansen_response = jansen_response + "Maaf! Saya tidak mengerti yang anda katakan"
+            return jansen_response
+        else:
+            jansen_response = jansen_response + sent_tokens[idx]
+            return jansen_response.replace("Anda", user_name)
+    finally:
+        sent_tokens.remove(user_response)
 
 
 user_name = ""
 
-# Di awal percakapan
-print("JANSEN: Nama saya JANSEN. Boleh saya tahu nama Anda?")
-user_name = input(f"{user_name}: ").strip()
-print(f"JANSEN: Senang berkenalan dengan Anda, {user_name}! Saya adalah chatbot yang akan menemani Anda. Jika Anda ingin keluar, ketik keluar!")
 
-message_count = 0
+def main():
+    global user_name
+    # Di awal percakapan
+    print("JANSEN: Nama saya JANSEN. Boleh saya tahu nama Anda?")
+    user_name = input(f"{user_name}: ").strip()
+    print(f"JANSEN: Senang berkenalan dengan Anda, {user_name}! Saya adalah chatbot yang akan menemani Anda. Jika Anda ingin keluar, ketik keluar!")
 
-flag=True
-while(flag==True):
-    user_response = input(f"{user_name}: ").lower()
-    if(user_response!='keluar'):
-        if(user_response=='terimakasih' or user_response=='terima kasih' ):
-            flag=False
-            print(f"JANSEN: Terima kasih kembali, {user_name}.")
-        elif user_response == 'main tebak-tebakan':
-            print("JANSEN: Ayo main tebak-tebakan! Katakan 'Menyerah' atau 'Nyerah' jika ingin tahu jawabannya.")
-            while True:
-                pertanyaan, jawaban = mulai_tebak_tebakan()
-                print("JANSEN: " + pertanyaan)
-                selesai = False
-                while not selesai:
-                    user_response = input(f"{user_name}: ").lower()
-                    response, selesai = handle_tebak_tebakan_answer(user_response, jawaban)
-                    print("JANSEN: " + response)
-                user_response = input(f"{user_name}: Mau main lagi? (ya/tidak) ").lower()
-                if user_response != 'ya':
-                    break
-        elif any(keyword in user_response for keyword in FACT_KEYWORDS):
-            print("JANSEN: " + random_fact())
-        elif any(keyword in user_response for keyword in TIP_KEYWORDS):
-            print("JANSEN: " + random_tip())
-        elif user_response == 'fakta':
-            print("JANSEN: " + random_fact())
-        elif user_response == 'tips':
-            print("JANSEN: " + random_tip())
-        else:
-            if(greeting(user_response)!=None):
-                print("JANSEN: "+greeting(user_response))
-            elif handle_laughter(user_response) != None:
-                print("JANSEN: "+handle_laughter(user_response))
+    flag = True
+    while flag:
+        user_response = input(f"{user_name}: ").lower()
+        if user_response != 'keluar':
+            if user_response in ('terimakasih', 'terima kasih'):
+                flag = False
+                print(f"JANSEN: Terima kasih kembali, {user_name}.")
+            elif user_response == 'main tebak-tebakan':
+                print("JANSEN: Ayo main tebak-tebakan! Katakan 'Menyerah' atau 'Nyerah' jika ingin tahu jawabannya.")
+                while True:
+                    pertanyaan, jawaban = mulai_tebak_tebakan()
+                    print("JANSEN: " + pertanyaan)
+                    selesai = False
+                    while not selesai:
+                        user_response = input(f"{user_name}: ").lower()
+                        riddle_reply, selesai = handle_tebak_tebakan_answer(user_response, jawaban)
+                        print("JANSEN: " + riddle_reply)
+                    user_response = input(f"{user_name}: Mau main lagi? (ya/tidak) ").lower()
+                    if user_response != 'ya':
+                        break
+            elif any(keyword in user_response for keyword in FACT_KEYWORDS):
+                print("JANSEN: " + random_fact())
+            elif any(keyword in user_response for keyword in TIP_KEYWORDS):
+                print("JANSEN: " + random_tip())
+            elif user_response == 'fakta':
+                print("JANSEN: " + random_fact())
+            elif user_response == 'tips':
+                print("JANSEN: " + random_tip())
             else:
-                print("JANSEN: ",end="")
-                print(response(user_response))
-                if user_response in sent_tokens:
-                    sent_tokens.remove(user_response)
-    else:
-        flag=False
-        print(f"JANSEN: Selamat tinggal, {user_name}! Sampai bertemu lagi.")    
+                if greeting(user_response) is not None:
+                    print("JANSEN: " + greeting(user_response))
+                elif handle_laughter(user_response) is not None:
+                    print("JANSEN: " + handle_laughter(user_response))
+                else:
+                    print("JANSEN: ", end="")
+                    print(response(user_response))
+        else:
+            flag = False
+            print(f"JANSEN: Selamat tinggal, {user_name}! Sampai bertemu lagi.")
+
+
+if __name__ == "__main__":
+    main()

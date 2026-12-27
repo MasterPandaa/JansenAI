@@ -1,26 +1,38 @@
 # Bertemu dengan JANSEN: teman Anda
 
 # impor pustaka yang diperlukan
-import io
+from pathlib import Path
 import random
 import string # untuk memproses string python standar
 import warnings
-import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-import warnings
 warnings.filterwarnings('ignore')
 
 import nltk
 from nltk.stem import WordNetLemmatizer
-nltk.download('popular', quiet=True) # untuk mengunduh paket
 
-# hapus komentar berikut hanya pada penggunaan pertama
-#nltk.download('punkt') # hanya digunakan saat pertama kali
-#nltk.download('wordnet') # hanya digunakan saat pertama kali
+def _ensure_nltk_data():
+    resources = (
+        ("tokenizers/punkt", "punkt"),
+        ("tokenizers/punkt_tab", "punkt_tab"),
+        ("corpora/wordnet", "wordnet"),
+        ("corpora/omw-1.4", "omw-1.4"),
+    )
+    for resource_path, package in resources:
+        try:
+            nltk.data.find(resource_path)
+        except LookupError:
+            try:
+                nltk.data.find(f"{resource_path}.zip")
+            except LookupError:
+                nltk.download(package, quiet=True)
+
+_ensure_nltk_data()
 
 # Membaca korpus
-with open('chatbot.txt','r', encoding='utf8', errors ='ignore') as fin:
+CORPUS_PATH = Path(__file__).resolve().parent / 'chatbot.txt'
+with CORPUS_PATH.open('r', encoding='utf8', errors='ignore') as fin:
     raw = fin.read().lower()
 
 # Tokenisasi
@@ -57,7 +69,7 @@ def greeting(sentence):
 
 
 # Daftar stop words bahasa Indonesia
-indonesian_stop_words = ['dan', 'yang', 'untuk', 'pada', 'ke', 'karena', 'oleh', '?',...]
+indonesian_stop_words = ['dan', 'yang', 'untuk', 'pada', 'ke', 'karena', 'oleh', '?']
 
 # Informasi tentang JANSEN dan chatbots
 info_responses = {
@@ -120,45 +132,50 @@ def response(user_response):
         jansen_response += "Oke, coba jawab tebak-tebakan ini: " + pertanyaan
         return jansen_response
     sent_tokens.append(user_response)
-    TfidfVec = TfidfVectorizer(tokenizer=LemNormalize, stop_words=indonesian_stop_words)
-    tfidf = TfidfVec.fit_transform(sent_tokens)
-    vals = cosine_similarity(tfidf[-1], tfidf)
-    idx = vals.argsort()[0][-2]
-    flat = vals.flatten()
-    flat.sort()
-    req_tfidf = flat[-2]
-    if req_tfidf == 0:
-        jansen_response = jansen_response + "Maaf! Saya tidak mengerti yang anda katakan"
-        return jansen_response
-    else:
-        jansen_response = jansen_response + sent_tokens[idx]
-        return jansen_response
-
-
-flag=True
-print("JANSEN: Nama saya JANSEN. Saya adalah chatbot yang akan menemani anda. Jika Anda ingin keluar, ketik keluar!")
-while(flag==True):
-    user_response = input()
-    user_response=user_response.lower()
-    if(user_response!='keluar'):
-        if(user_response=='terimakasih' or user_response=='terima kasih' ):
-            flag=False
-            print("JANSEN: Terima kasih Kembali..")
-        elif user_response == 'main tebak-tebakan':
-            pertanyaan, jawaban = mulai_tebak_tebakan()
-            print("JANSEN: " + pertanyaan)
-            user_response = input().lower()
-            print("JANSEN: " + handle_tebak_tebakan_answer(user_response, jawaban))
+    try:
+        TfidfVec = TfidfVectorizer(tokenizer=LemNormalize, stop_words=indonesian_stop_words)
+        tfidf = TfidfVec.fit_transform(sent_tokens)
+        vals = cosine_similarity(tfidf[-1], tfidf)
+        idx = vals.argsort()[0][-2]
+        flat = vals.flatten()
+        flat.sort()
+        req_tfidf = flat[-2]
+        if req_tfidf == 0:
+            jansen_response = jansen_response + "Maaf! Saya tidak mengerti yang anda katakan"
+            return jansen_response
         else:
-            if(greeting(user_response)!=None):
-                print("JANSEN: "+greeting(user_response))
-            elif handle_laughter(user_response) != None:
-                print("JANSEN: "+handle_laughter(user_response))
+            jansen_response = jansen_response + sent_tokens[idx]
+            return jansen_response
+    finally:
+        sent_tokens.remove(user_response)
+
+
+def main():
+    flag = True
+    print("JANSEN: Nama saya JANSEN. Saya adalah chatbot yang akan menemani anda. Jika Anda ingin keluar, ketik keluar!")
+    while flag:
+        user_response = input().lower()
+        if user_response != 'keluar':
+            if user_response in ('terimakasih', 'terima kasih'):
+                flag = False
+                print("JANSEN: Terima kasih Kembali..")
+            elif user_response == 'main tebak-tebakan':
+                pertanyaan, jawaban = mulai_tebak_tebakan()
+                print("JANSEN: " + pertanyaan)
+                user_response = input().lower()
+                print("JANSEN: " + handle_tebak_tebakan_answer(user_response, jawaban))
             else:
-                print("JANSEN: ",end="")
-                print(response(user_response))
-                if user_response in sent_tokens:
-                    sent_tokens.remove(user_response)
-    else:
-        flag=False
-        print("JANSEN: Selamat tinggal! Sampai Bertemu Lagi..")    
+                if greeting(user_response) is not None:
+                    print("JANSEN: " + greeting(user_response))
+                elif handle_laughter(user_response) is not None:
+                    print("JANSEN: " + handle_laughter(user_response))
+                else:
+                    print("JANSEN: ", end="")
+                    print(response(user_response))
+        else:
+            flag = False
+            print("JANSEN: Selamat tinggal! Sampai Bertemu Lagi..")
+
+
+if __name__ == "__main__":
+    main()
