@@ -1,6 +1,12 @@
 # Contributing to JansenAI
 
-Contributions, bug reports, Indonesian corpus expansions, and documentation improvements are warmly welcome.
+Contributions, bug reports, Indonesian corpus expansions, and learner-friendly documentation updates are warmly welcome.
+
+## Good First Contributions
+
+- Expand `chatbot.txt` or add Indonesian stopword/stemming proposals.
+- Improve beginner reading notes or explain classical NLP steps more clearly.
+- Add edge-case unit tests inside `tests/test_jansen.py`.
 
 ## Development Workflow
 
@@ -22,7 +28,7 @@ Contributions, bug reports, Indonesian corpus expansions, and documentation impr
    python -m unittest discover -s tests -v
    ```
 
-5. Open a pull request against `main` using the PR template and include exact test output.
+5. Open a pull request against `main` using the PR template and paste the exact test output.
 
 ## Commit Style
 
@@ -31,4 +37,4 @@ Use concise [Conventional Commits](https://www.conventionalcommits.org/) prefixe
 ## Reporting Issues
 
 - Use the [Bug Report](.github/ISSUE_TEMPLATE/bug_report.yml) or [Feature Request](.github/ISSUE_TEMPLATE/feature_request.yml) issue forms.
-- For general questions or ideas, use GitHub Discussions.
+- For beginner questions or Indonesian NLP ideas, use GitHub Discussions.

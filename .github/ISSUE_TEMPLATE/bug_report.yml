@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a crash, unexpected chatbot reply, or broken setup step
+description: Report a crash, unexpected chatbot reply, or setup problem
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -7,7 +7,7 @@ body:
     id: summary
     attributes:
       label: What happened?
-      description: Clear description of the bug and what you expected instead.
+      description: Briefly describe what went wrong and what you expected instead.
     validations:
       required: true
   - type: dropdown
@@ -27,7 +27,7 @@ body:
       label: Steps to Reproduce
       placeholder: |
         1. Run `python jansen2.py`
-        2. Enter "..."
+        2. Type "..."
         3. Observe error or output
     validations:
       required: true

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions & Ideas (Discussions)
+  - name: Questions & NLP Learning (Discussions)
     url: https://github.com/MasterPandaa/JansenAI/discussions
-    about: Ask usage questions or discuss Indonesian NLP ideas with the community.
+    about: Ask beginner questions about running JansenAI, editing chatbot.txt, or learning Indonesian NLP with TF-IDF.
