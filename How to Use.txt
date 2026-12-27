@@ -1,46 +1,34 @@
-Jalankan jansen.py pada terminal atau git untuk memulai chatbot
+Jalankan jansen.py pada terminal untuk memulai chatbot:
 
+    python jansen.py
 
-Berikut merupakan beberapa kata kunci yang bisa digunakan
+Berikut kata kunci yang bisa digunakan:
 
 1) Sapaan (Greetings)
-
-"halo"
-"hai"
-"assalamualaikum"
-"apa kabar"
-"hey"
-"baik"
+- "halo", "hai", "assalamualaikum", "apa kabar", "baik", "udah ngopi belum", "udah dong", "hey"
 
 2) Informasi (Information)
+- "siapa jansen"
+- "apa itu chatbot"
+- "bagaimana jansen bekerja"
+- "bagaimana jansen bisa berbahasa indonesia"
 
-"siapa jansen"
-"apa itu chatbot"
-"bagaimana jansen bekerja"
+3) Tebak-tebakan (Riddles)
+- "ayo main"
+- "main tebak-tebakan"
+- Ketik "nyerah" atau "menyerah" untuk melihat jawaban
 
-3) Tebak Tebakan (Guessing)
+4) Fakta Acak (Facts)
+- "fakta", "berikan fakta", "fakta random", "fakta acak", "fakta menarik", "tahukah kamu"
 
-"ayo main"
-"main tebak-tebakan"
+5) Tips Acak (Tips)
+- "tips", "berikan tips", "tips random", "tips acak", "saran", "nasihat"
 
-4) Tertawa (Laugh)
+6) Tertawa (Laughter)
+- "haha", "wkwk", "hihi", "hehe", "lucu", "hoho", dan variasi tawa umum lainnya
 
-"haha"
-"hihi"
-"hehe"
-"lucu"
-"wkwk"
-"hoho"
+7) Terima Kasih & Keluar (Exit)
+- "terimakasih", "terima kasih", "keluar"
 
-5) Terimakasih (Thanks)
-
-"terimakasih"
-"terima kasih"
-
-6) Keluar (Exit)
-
-"keluar"
-
-7) Menghentikan Kata (Stop Word)
-
-Chatbot Jansen dilengkapi dengan fitur stopword yang canggih untuk meningkatkan akurasi dan efisiensi percakapan. Stopword adalah kata-kata umum yang sering muncul dalam bahasa, seperti "yang", "di", "ke", "dan", dll. Kata-kata ini umumnya tidak memiliki makna signifikan dan dapat diabaikan dalam pemrosesan bahasa alami.
+8) Stopword Filtering
+Jansen menyaring 129 stopword bahasa Indonesia saat memeriksa jawaban tebak-tebakan dan menghitung vektor TF-IDF atas chatbot.txt.

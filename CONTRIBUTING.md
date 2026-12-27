@@ -24,7 +24,7 @@ Contributions, bug reports, Indonesian corpus expansions, and learner-friendly d
 4. Verify your changes before opening a pull request:
 
    ```bash
-   python -m py_compile jansen.py jansen2.py tests/test_jansen.py
+   python -m py_compile jansen.py tests/test_jansen.py
    python -m unittest discover -s tests -v
    ```
 

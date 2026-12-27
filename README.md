@@ -5,14 +5,12 @@
 
   <br /><br />
 
-  <p><strong>How does a chatbot reply without ChatGPT, API keys, or a GPU? Run a local Indonesian Python chatbot built with NLTK, TF-IDF, and cosine similarity, and trace every line yourself.</strong></p>
+  <p><strong>Learn how a chatbot replies without ChatGPT, API keys, or a GPU. Run one local Python script (`jansen.py`) built with NLTK, TF-IDF, and cosine similarity, and read every line yourself.</strong></p>
 
   <p>
     <a href="#who-is-this-for"><b>Who Is This For</b></a> &nbsp;&bull;&nbsp;
     <a href="#quickstart"><b>Quickstart</b></a> &nbsp;&bull;&nbsp;
     <a href="#how-it-works"><b>How It Works</b></a> &nbsp;&bull;&nbsp;
-    <a href="#codebase-at-a-glance"><b>Codebase</b></a> &nbsp;&bull;&nbsp;
-    <a href="#brand-identity"><b>Brand Identity</b></a> &nbsp;&bull;&nbsp;
     <a href="#scope-and-limitations"><b>Limitations</b></a> &nbsp;&bull;&nbsp;
     <a href="#faq"><b>FAQ</b></a>
   </p>
@@ -22,7 +20,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0284C7.svg?style=flat-square" alt="License: MIT" /></a>
     <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-0369A1.svg?style=flat-square" alt="Python 3.10+" /></a>
     <a href="#how-it-works"><img src="https://img.shields.io/badge/NLP-NLTK%20%2B%20TF--IDF-0C4A6E.svg?style=flat-square" alt="NLP: NLTK + TF-IDF" /></a>
-    <a href="tests/test_jansen.py"><img src="https://img.shields.io/badge/Tests-11%20passing-10B981.svg?style=flat-square" alt="Tests: 11 passing" /></a>
+    <a href="tests/test_jansen.py"><img src="https://img.shields.io/badge/Tests-10%20passing-10B981.svg?style=flat-square" alt="Tests: 10 passing" /></a>
     <a href="#scope-and-limitations"><img src="https://img.shields.io/badge/Execution-Local--First-151D2B.svg?style=flat-square" alt="Execution: Local-First" /></a>
   </p>
 </div>
@@ -31,26 +29,25 @@
 
 ## Who Is This For
 
-| Audience | What You Can Do With JansenAI | Start Here |
+| Audience | What You Get | Start Here |
 | :--- | :--- | :--- |
-| **Students (CS / IT)** | Study a working retrieval chatbot in pure Python before building more complex NLP or thesis projects. | [`Chatbot.ipynb`](Chatbot.ipynb) & [How It Works](#how-it-works) |
-| **Junior Developers** | See how CLI input loops, intent routing, unit tests, and GitHub Actions CI fit together in a small repo. | [`jansen2.py`](jansen2.py) & [`tests/test_jansen.py`](tests/test_jansen.py) |
-| **Junior AI & NLP Learners** | Practice tokenization, stopword filtering, TF-IDF vectorization, and cosine similarity on real text files. | [Quickstart](#quickstart) & [How It Works](#how-it-works) |
-| **Curious Everyday Users** | Chat locally in Indonesian with greetings, riddles, fun facts, and tips, then peek inside how it decides each reply. | [Sample Commands](#3-supported-commands-jansen2py) |
-| **Educators** | Demonstrate deterministic NLP baselines without paying for API keys or waiting on cloud rate limits. | [Codebase at a Glance](#codebase-at-a-glance) |
+| **Students (CS / IT)** | One clean Python script demonstrating a classic retrieval chatbot before jumping into heavier NLP or thesis work. | [`jansen.py`](jansen.py) & [`Chatbot.ipynb`](Chatbot.ipynb) |
+| **Junior IT** | Hands-on practice with Python virtual environments, CLI loops, text files, and automated `unittest` checks. | [Quickstart](#quickstart) |
+| **Self-Taught Junior Developers** | Inspect every step from user input to reply without paid APIs, cloud accounts, or hidden framework magic. | [How It Works](#how-it-works) |
+| **NLP Beginners** | Tinker with tokenization, 129 Indonesian stopwords, TF-IDF vectors, and cosine similarity on plain text. | [Quickstart](#quickstart) & [FAQ](#faq) |
 
 ---
 
 ## Why Classical NLP Still Matters
 
-Not every learning project needs a giant LLM. A tiny local baseline makes every mistake visible and teachable:
+Not every first AI project needs a paid LLM API. A tiny local baseline makes every mistake obvious and fixable:
 
-| Friction Point | Calling a Black-Box LLM API | Running JansenAI Locally |
+| Friction Point | Calling a Black-Box LLM API | Running `jansen.py` Locally |
 | :--- | :--- | :--- |
-| **Cost & setup** | Requires accounts, billing cards, API keys, and internet on every prompt. | Runs on CPU with Python `3.10+`, `nltk`, and `scikit-learn`. Zero API keys or GPU. |
-| **Transparency** | Replies come from opaque weights you cannot inspect line by line. | Every reply traces back to an explicit Indonesian rule or a sentence inside `chatbot.txt`. |
-| **Editing knowledge** | Changing answers means prompt tuning, RAG plumbing, or fine-tuning. | Edit plain-text paragraphs in `chatbot.txt` and re-run `python jansen2.py`. |
-| **Learning speed** | Frameworks hide tokenization and math behind layers of wrappers. | `jansen.py`, `jansen2.py`, and `Chatbot.ipynb` stay readable in one sitting. |
+| **Cost & setup** | Needs accounts, billing cards, API keys, and internet on every message. | Runs on CPU with Python `3.10+`, `nltk`, and `scikit-learn`. Zero keys or GPU. |
+| **Transparency** | Answers come from opaque weights you cannot trace. | Every reply comes from an explicit Indonesian rule or one sentence in `chatbot.txt`. |
+| **Updating knowledge** | Changing replies means prompt tweaking, RAG stacks, or fine-tuning. | Edit plain-text lines in `chatbot.txt` and re-run `python jansen.py`. |
+| **Readable code** | Frameworks bury tokenization and scoring under thick wrappers. | One runnable file (`jansen.py`) and one study notebook (`Chatbot.ipynb`). |
 
 ---
 
@@ -59,7 +56,7 @@ Not every learning project needs a giant LLM. A tiny local baseline makes every 
 ### Prerequisites
 
 - Python `3.10+`
-- Internet access once on first launch so NLTK can fetch lightweight corpora (`punkt`, `punkt_tab`, `wordnet`, and `omw-1.4`).
+- Internet access once on first launch so NLTK downloads lightweight corpora (`punkt`, `punkt_tab`, `wordnet`, and `omw-1.4`).
 
 ### 1. Clone and install
 
@@ -77,41 +74,41 @@ pip install -r requirements.txt
 ### 2. Run the chatbot
 
 ```bash
-python jansen2.py
-# or try the minimal baseline:
 python jansen.py
 ```
 
-### 3. Supported commands (`jansen2.py`)
+Prefer reading step by step in Jupyter? Open [`Chatbot.ipynb`](Chatbot.ipynb) (23 cells walking through tokenization, lemmatization, TF-IDF, and cosine similarity).
+
+### 3. Supported commands
 
 | Category | Sample Triggers |
 | :--- | :--- |
-| **Greetings** | `halo`, `hai`, `assalamualaikum`, `apa kabar`, `baik`, `hey` |
-| **Info Q&A** | `siapa jansen`, `apa itu chatbot`, `bagaimana jansen bekerja` |
+| **Greetings** | `halo`, `hai`, `assalamualaikum`, `apa kabar`, `baik`, `udah ngopi belum`, `udah dong`, `hey` |
+| **Info Q&A** | `siapa jansen`, `apa itu chatbot`, `bagaimana jansen bekerja`, `bagaimana jansen bisa berbahasa indonesia` |
 | **Riddles** | `main tebak-tebakan` (reply `nyerah` or `menyerah` to reveal the answer) |
-| **Facts** | `fakta`, `berikan fakta`, `fakta acak`, `tahukah kamu` |
+| **Facts** | `fakta`, `berikan fakta`, `fakta acak`, `fakta menarik`, `tahukah kamu` |
 | **Tips** | `tips`, `berikan tips`, `saran`, `nasihat` |
 | **Laughter** | `haha`, `hihi`, `hehe`, `lucu`, `wkwk`, `hoho` |
 | **Exit** | `keluar`, `terimakasih`, `terima kasih` |
 
-See [`How to Use.txt`](How%20to%20Use.txt) for the original Indonesian quick-reference note.
+See [`How to Use.txt`](How%20to%20Use.txt) for the short Indonesian command cheat sheet.
 
 ### 4. Verify locally
 
 ```bash
-python -m py_compile jansen.py jansen2.py tests/test_jansen.py
+python -m py_compile jansen.py tests/test_jansen.py
 python -m unittest discover -s tests -v
 ```
 
-Expected result: **`11/11` tests passing** (`Ran 11 tests ... OK`).
+Expected result: **`10/10` tests passing** (`Ran 10 tests ... OK`).
 
 ---
 
 ## How It Works
 
-> **TF-IDF + Cosine Similarity in plain English:** TF-IDF scores which words matter most in a sentence instead of treating common filler words like "the" or "adalah" as important. Cosine similarity then measures the angle between your message vector and every sentence in `chatbot.txt` to pick the closest match.
+> **TF-IDF + Cosine Similarity in plain English:** TF-IDF gives higher weight to distinctive words instead of common fillers like "the" or "adalah". Cosine similarity then measures the angle between your message and each sentence in `chatbot.txt` to pick the closest match.
 
-Every message follows a predictable rule router first. If no rule matches, JansenAI falls back to vector similarity:
+Every message hits a simple rule router first. Anything else goes to TF-IDF matching:
 
 ```mermaid
 flowchart LR
@@ -128,104 +125,44 @@ flowchart LR
     class B,G gate;
 ```
 
-1. **Preprocessing (`LemNormalize`)**: Lowercases text, strips ASCII punctuation, splits words via NLTK `word_tokenize`, and reduces inflected words with `WordNetLemmatizer`.
-2. **Vectorization & Matching (`TfidfVectorizer` + `cosine_similarity`)**: Temporarily appends the query inside a `try`/`finally` block, compares it against all sentences in `chatbot.txt`, and returns the closest sentence. When similarity is `0`, it replies `"Maaf! Saya tidak mengerti yang anda katakan"`.
-
----
-
-## Codebase at a Glance
-
-### Entrypoints Compared
-
-| File | Recommended | What It Includes |
-| :--- | :--- | :--- |
-| **`jansen2.py`** | Yes | Personalized name prompt, 7 info Q&A entries, 20 Indonesian riddles with stopword-filtered checking and `nyerah` give-up loop, 25 facts, 25 wellness tips (20 unique), 129 Indonesian stopwords, and TF-IDF cosine fallback. |
-| **`jansen.py`** | Minimal baseline | Earlier compact CLI build with greetings, 3 info Q&A entries, 10 single-turn riddles, laughter responses, 8 stopwords, and TF-IDF cosine fallback. |
-| **`Chatbot.ipynb`** | Study reference | Original 23-cell educational Jupyter notebook walking through tokenization, lemmatization, Bag-of-Words/TF-IDF, and cosine similarity in English. |
-
-### Directory Structure
-
-```text
-JansenAI/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.yml
-│   │   ├── config.yml
-│   │   └── feature_request.yml
-│   ├── workflows/
-│   │   └── ci.yml
-│   └── PULL_REQUEST_TEMPLATE.md
-├── assets/
-│   ├── hero-banner.jpg
-│   ├── logo.svg
-│   ├── logo-dark.svg
-│   ├── logo-mono.svg
-│   └── social-preview.png
-├── tests/
-│   └── test_jansen.py
-├── Chatbot.ipynb
-├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-├── How to Use.txt
-├── LICENSE
-├── README.md
-├── SECURITY.md
-├── _config.yml
-├── chatbot.txt
-├── jansen.py
-├── jansen2.py
-└── requirements.txt
-```
-
----
-
-## Brand Identity
-
-JansenAI uses the **Vector J** geometric monogram (`viewBox="0 0 100 100"`, 2 vector primitives, Cerulean `#0284C7` + Ice Signal `#5CC8FF` on deep obsidian `#0C111B`):
-
-| Primary (`logo.svg`) | Dark Calibrated (`logo-dark.svg`) | Monochrome (`logo-mono.svg`) |
-| :---: | :---: | :---: |
-| <img src="assets/logo.svg" alt="JansenAI Vector J primary logo" width="64" height="64" /> | <img src="assets/logo-dark.svg" alt="JansenAI Vector J dark-surface logo" width="64" height="64" /> | <img src="assets/logo-mono.svg" alt="JansenAI Vector J monochrome logo" width="64" height="64" /> |
-
-- **README Hero Banner**: [`assets/hero-banner.jpg`](assets/hero-banner.jpg) (`1600×686` 21:9 Ultra-Wide, `166.6 KB`).
-- **GitHub Social Preview**: [`assets/social-preview.png`](assets/social-preview.png) (`1280×640` 2:1 OpenGraph card for **Settings > General > Social preview**).
+1. **Preprocessing (`LemNormalize`)**: Lowercases input, strips ASCII punctuation, splits words via NLTK `word_tokenize`, and lemmatizes tokens with `WordNetLemmatizer`.
+2. **Matching (`TfidfVectorizer` + `cosine_similarity`)**: Appends the query temporarily inside a `try`/`finally` block, compares it against every sentence in `chatbot.txt`, and returns the closest line. Zero similarity returns `"Maaf! Saya tidak mengerti yang anda katakan"`.
 
 ---
 
 ## Scope and Limitations
 
-- **Retrieval, not an LLM**: Replies come from rule-based Indonesian intents or TF-IDF cosine similarity over static text. JansenAI does not invent new sentences or remember multi-turn context.
-- **Mixed-language corpus**: Built-in intents, riddles, facts, and tips are Indonesian, while the fallback knowledge file (`chatbot.txt`) contains English Wikipedia text about chatbots. English queries (such as `eliza weizenbaum` or `turing test conversation`) match `chatbot.txt` directly.
-- **Lemmatization & stopwords**: `WordNetLemmatizer` targets English word roots, and `jansen2.py`'s `indonesian_stop_words` list covers 129 alphabetical entries (`ada` through `bukannya`). Full Indonesian stemming and expanded stopwords remain open for community PRs.
-- **One-time NLTK download**: Chat sessions send zero data off your machine, though first run fetches `punkt`, `punkt_tab`, `wordnet`, and `omw-1.4` if missing locally.
+- **Retrieval, not an LLM**: Replies come from Indonesian keyword rules, 20 riddles, 25 facts, 20 unique tips, or sentence retrieval from `chatbot.txt`. It does not generate brand-new sentences or keep multi-turn memory.
+- **Mixed-language corpus**: Built-in intents, riddles, facts, and tips are Indonesian, while `chatbot.txt` holds English Wikipedia text about chatbots. English queries (such as `eliza weizenbaum` or `turing test conversation`) match `chatbot.txt` directly.
+- **Lemmatization & stopwords**: `WordNetLemmatizer` targets English morphology, and `indonesian_stop_words` covers 129 alphabetical entries (`ada` through `bukannya`). Adding Indonesian stemming or more stopwords is a great beginner PR.
+- **One-time NLTK download**: Chat sessions stay local with zero data sent out, though first run fetches `punkt`, `punkt_tab`, `wordnet`, and `omw-1.4` if missing locally.
 
 ---
 
 ## FAQ
 
 <details>
-<summary><b>Should I run <code>jansen.py</code> or <code>jansen2.py</code>?</b></summary>
-<p>Start with <code>python jansen2.py</code>. It asks for your name, expands the Indonesian riddle bank to 20 items with multi-attempt checking and <code>nyerah</code> support, adds random Indonesian facts and wellness tips, and filters 129 stopwords.</p>
-</details>
-
-<details>
-<summary><b>Does JansenAI need an API key, GPU, or web server?</b></summary>
+<summary><b>Do I need an API key, GPU, or web server?</b></summary>
 <p>No. Everything runs locally in your terminal on CPU using <code>nltk</code> and <code>scikit-learn</code>.</p>
 </details>
 
 <details>
-<summary><b>Can I swap in my own Indonesian knowledge base?</b></summary>
-<p>Yes. Replace or extend the plain-text paragraphs inside <code>chatbot.txt</code> (UTF-8 encoded) and re-run <code>python jansen2.py</code>. No retraining is needed because TF-IDF vectors rebuild directly from the file.</p>
+<summary><b>Can I replace <code>chatbot.txt</code> with my own Indonesian notes?</b></summary>
+<p>Yes. Put plain UTF-8 Indonesian paragraphs inside <code>chatbot.txt</code> and re-run <code>python jansen.py</code>. No retraining step is needed because TF-IDF vectors rebuild directly from the file.</p>
+</details>
+
+<details>
+<summary><b>Where should I start if I am new to NLP?</b></summary>
+<p>Run <code>python jansen.py</code> first to see the bot in action, then open <code>Chatbot.ipynb</code> to inspect how tokenization, lemmatization, and cosine similarity work step by step.</p>
 </details>
 
 ---
 
 ## Contributing, Security and License
 
-- **Contributions**: Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Contributions, feedback, and issue reports are warmly welcome.
-- **Security**: Report vulnerabilities privately per [`SECURITY.md`](SECURITY.md).
-- **Changelog**: Track milestones in [`CHANGELOG.md`](CHANGELOG.md).
+- **Contributions**: Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Feedback, beginner questions, and pull requests are warmly welcome.
+- **Security**: Report issues privately per [`SECURITY.md`](SECURITY.md).
+- **Changelog**: Track updates in [`CHANGELOG.md`](CHANGELOG.md).
 - **License**: Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms.
 
 Maintained by **Muhammad Luthfi Abdillah** ([@MasterPandaa](https://github.com/MasterPandaa)) &bull; [Portfolio](https://luthfiabdl.vercel.app/) &bull; [LinkedIn](https://www.linkedin.com/in/luthfiabdl/) &bull; [Kaggle](https://www.kaggle.com/pandaa12) &bull; [Email](mailto:luthfiabd.14@gmail.com)
